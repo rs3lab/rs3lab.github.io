@@ -16,6 +16,7 @@
 <div class="pub" data-type="Conference paper" data-topic="System" data-key="adel:knowthystate">
  <div class="pub-meta">
   <div class="pub-links">
+   <a title="Paper" href="../assets/papers/2027/adel:knowthystate.pdf"><i class="icon-file"></i></a>
   </div>
   <span class="pub-title">Know Thy State: Placement Cues for Query Operator States on Tiered Memory</span>
   <a href="#adel:knowthystate" class="pub-expand"><i class="icon-expand"></i></a>
@@ -25,24 +26,25 @@
  </div>
  <div class="pub-details">
 <p>Remote byte-addressable memory (e.g., CXL-attached DRAM) is entering data
-centers, expanding server memory capacity by terabytes with access latency
-&gtrsim;2&times; that of local DRAM. When executing analytical queries, the
-query engine must allocate memory for operator states such as join hash
-tables. Common memory management approaches greedily fill local memory in
-allocation order and react afterward using black-box signals such as access
-recency and hit rate. Yet the cost of remote placement depends on the
-semantic properties of each state and how it is accessed. Crucially, the
-query engine knows these properties from the physical plan and table
-metadata before allocating any state, but it never passes them to the
-memory manager.</p>
-<p>In this paper, we conduct an empirical placement sensitivity study,
-analyzing which of the state access semantics drive the cost of placing
-operator state in CXL vs. local memory. Using hash joins, one of the most
-commonly used stateful operators, we show that operator states span a
-<em>spectrum of tolerance</em> to remote memory latency. We argue that these
-properties should become placement <em>cues</em>. We envision emitting a per-state
-descriptor of placement cues as a first-class output of query planning,
-paving the way for dataflow-aware memory management on tiered memory.</p>
+centers, expanding server memory capacity by terabytes at access latencies
+&gtrsim;2&times; those of local DRAM. Analytical query engines use this
+memory to hold operator states such as join hash tables. When allocating
+memory for these states, conventional tiering mechanisms greedily fill
+local memory in allocation order and subsequently react to black-box
+signals such as access recency and frequency. Yet the cost of remote
+placement depends on the semantic properties of each state and how it is
+accessed. Crucially, the query engine knows these properties from the
+physical plan and table statistics before allocating any state, but does
+not expose them to the memory manager.</p>
+<p>In this paper, we use real CXL hardware to study how state access
+semantics determine the runtime cost of placing operator state in CXL vs.
+local memory. Using hash joins, one of the most commonly used stateful
+operators, we show that operator states span a <em>spectrum of sensitivity</em>
+to remote memory latency. We argue that plan-visible properties (e.g.,
+cardinality estimates and access dependencies) should serve as placement
+<em>cues</em>. We envision the query planner producing a placement descriptor for
+each state as a first-class output, supporting dataflow-aware memory
+management in tiered memory systems.</p>
   <pre>@inproceedings{adel:knowthystate,
   title        = {{Know Thy State: Placement Cues for Query Operator States on Tiered Memory}},
   author       = {Abdelrahman Adel and Georgiy Lebedev and Marcel Weisgut and Jana Giceva and Sanidhya Kashyap and Anastasia Ailamaki},
